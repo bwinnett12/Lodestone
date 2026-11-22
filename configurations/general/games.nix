@@ -18,13 +18,13 @@
         zlib # linked directly
         libGL
         vulkan-loader # loaded at runtime
-        xorg.libX11
-        xorg.libXext
-        xorg.libXrandr
-        xorg.libXcursor
-        xorg.libXi
-        xorg.libXxf86vm
-        xorg.libXrender
+        libx11
+        libxext
+        libxrandr
+        libxcursor
+        libxi
+        libxxf86vm
+        libxrender
         libxkbcommon
         wayland
         alsa-lib
@@ -32,8 +32,16 @@
         openal
         freetype
         fontconfig
+        gtk3
+        glib
+        gdk-pixbuf
+        pango
+        cairo
+        atk
+        dbus # LWJGL native file dialog (ROM picker)
         curl
         unzip # first-run bootstrap
+        jdk21 # pokemmo_updater.jar is still Java
       ];
     runScript = pkgs.writeShellScript "pokemmo-run" ''
       dir="''${XDG_DATA_HOME:-$HOME/.local/share}/pokemmo"

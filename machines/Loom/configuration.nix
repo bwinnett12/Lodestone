@@ -1,7 +1,12 @@
-
 # https://search.nixos.org/options: NixOS manual (`nixos-help`)
-{ config, lib, pkgs, inputs, nixosCosmicModule, ... }:
 {
+  config,
+  lib,
+  pkgs,
+  inputs,
+  nixosCosmicModule,
+  ...
+}: {
   networking = {
     hostName = "Loom";
     useDHCP = false;
@@ -15,7 +20,7 @@
   ## ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ ##
   #### Nvidia settings
   hardware = {
-        enableRedistributableFirmware = true;
+    enableRedistributableFirmware = true;
     microsoft-surface.kernelVersion = "longterm";
     # Enable graphic card
     graphics = {
@@ -28,21 +33,21 @@
       modesetting.enable = true;
       open = false;
       nvidiaSettings = true;
-      powerManagement = { 
+      powerManagement = {
         enable = true;
       };
 
       prime = {
         offload.enable = true;
         offload.enableOffloadCmd = true;
-        intelBusId = "PCI:0:2:0";   # correct, 00:02.0 → PCI:0:2:0
-        nvidiaBusId = "PCI:2:0:0";  # was PCI:1:0:0, correct is 02:00.0 → PCI:2:0:0
+        intelBusId = "PCI:0:2:0"; # correct, 00:02.0 → PCI:0:2:0
+        nvidiaBusId = "PCI:2:0:0"; # was PCI:1:0:0, correct is 02:00.0 → PCI:2:0:0
       };
     };
     nvidia-container-toolkit.enable = true;
 
     opentabletdriver = {
-      enable = true; 
+      enable = true;
       daemon.enable = true;
     };
   };
@@ -50,18 +55,21 @@
   # powerManagement.cpuFreqGovernor = "powersave";  # or "schedutil"
 
   # TLP or auto-cpufreq for more nuanced control
-  fonts.fontconfig.subpixel.rgba = "none";  # for HiDPI, subpixel is counterproductive
+  fonts.fontconfig.subpixel.rgba = "none"; # for HiDPI, subpixel is counterproductive
 
   virtualisation.docker = {
     enable = true;
     #enableNvidia = true;
   };
 
-  systemd.services.docker.path = [ pkgs.nvidia-container-toolkit ];
+  systemd.services.docker.path = [pkgs.nvidia-container-toolkit];
 
   # Keep your increased swap and zramSwap settings
   swapDevices = [
-    { device = "/swapfile"; size = 8192; } # Or 16384 for 16GB
+    {
+      device = "/swapfile";
+      size = 8192;
+    } # Or 16384 for 16GB
   ];
   zramSwap = {
     enable = true;
@@ -73,7 +81,7 @@
   ## Programs
 
   programs.firefox = {
-    enable = true; 
+    enable = true;
     preferences = {
       # disable libadwaita theming for Firefox
       "widget.gtk.libadwaita-colors.enabled" = false;
@@ -83,7 +91,7 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    vlc  # TODO - Add this to a user configuration file
+    vlc # TODO - Add this to a user configuration file
     libinput
     libcamera
     libcamera-qcam
@@ -93,7 +101,7 @@
     nvidia-vaapi-driver
     nvidia-container-toolkit
     surface-control
+    anki # TODO - Remove this and create an anki module
   ];
   system.stateVersion = "25.05"; # Did you read the comment?
-
 }

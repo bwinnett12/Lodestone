@@ -14,5 +14,6 @@
     # pkgs.hunspellDiscts.jp_JP
     #
     pkgs.qalculate-gtk # TODO - Move this somewhere better
+    pkgs.foliate # TODO - Move this somewhere better
   ];
 }

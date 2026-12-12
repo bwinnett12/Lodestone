@@ -1,18 +1,15 @@
-# resources/modules/calibre-server/calibre-server.nix
-#### Calibre Server
-{ config, pkgs, lib, inputs, ... }:
-
+# calibre-server.nix: on the machine that holds the library
 {
+  config,
+  lib,
+  ...
+}: {
   services.calibre-server = {
     enable = lib.mkDefault false;
-    group = "calibre";
     user = "calibre";
-    libraries = [
-        #"/storage/"
-        "/storage/Tulip/Media/Books"
-    ];
-    openFirewall = true;
+    group = "calibre";
+    libraries = ["/storage/Lilac/Media/Books"];
     port = 2111;
+    openFirewall = false; # reach it over Tailscale instead
   };
-
 }

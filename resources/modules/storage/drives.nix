@@ -7,13 +7,13 @@
 
   ### External Drives
   Tulip = {
-    uuid = "59fb0433-f126-4fd1-bf56-ab80a6c4cdec";
-    fsType = "btrfs";
+    uuid = "REPLACEMENT";
+    fsType = "exfat";
     mode = "hotplug";
   };
   Lilac = {
-    uuid = "7237-9737";
-    fsType = "exfat";
+    uuid = "59fb0433-f126-4fd1-bf56-ab80a6c4cdec";
+    fsType = "btrfs";
     mode = "hotplug";
   };
 

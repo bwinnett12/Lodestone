@@ -13,7 +13,7 @@
       port = 8083;
     };
     options = {
-      calibreLibrary = "/storage/Lilac/Media/Books";
+      calibreLibrary = "/storage/Lilac/Orchard/51_information-sources/51-B_books";
       enableBookUploading = true;
       enableBookConversion = true;
     };

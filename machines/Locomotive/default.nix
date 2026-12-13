@@ -1,8 +1,11 @@
 ## machines/Locomotive/default.nix
 {
-  inputs, pkgs, self, lib, ...
-}: 
-{
+  inputs,
+  pkgs,
+  self,
+  lib,
+  ...
+}: {
   imports = [
     ./hardware-configuration.nix
     ./configuration.nix
@@ -18,14 +21,19 @@
     # self.ecosystem.monitoring
   ];
 
-  services.calibre-server.enable = true;  # TODO - Add this to a server configuration file
-  # services.calibre-web.enable = false;
+  storage.alwaysMounted = ["Lilac"];
+  services.calibre-server = {
+    enable = true;
+    libraries = ["/storage/Lilac/Orchard/51_information-sources/51-B_books"];
+  };
+  systemd.services.calibre-server.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
+  systemd.services."u9fs@".unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 
   ## Profiles:
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit self; };
+    extraSpecialArgs = {inherit self;};
     users.tarobutter = {
       profiles.gaming.enable = lib.mkForce false;
       profiles.communications.enable = lib.mkForce false;
@@ -38,12 +46,11 @@
     users.tarobutter.enable = true;
   };
 
-  
-  services.u9fs-server = { ## TODO - move this to server configuration file
-    enable      = true;
-    tailscaleIP = "100.106.125.87"; # ipv4 of Locomotive
-    exportPath = "/storage/Tulip/Orchard";
-    port        = 4500;
+  services.u9fs-server = {
+    enable = true;
+    tailscaleIP = "100.106.125.87";
+    exportPath = "/storage/Lilac/Orchard";
+    port = 4500;
   };
 
   services.journald.extraConfig = ''

@@ -8,8 +8,9 @@
     enable = lib.mkDefault false;
     user = "calibre";
     group = "calibre";
-    libraries = ["/storage/Lilac/Media/Books"];
+    libraries = ["/storage/Lilac/Orchard/51_information-sources/51-E_ebooks"];
     port = 2111;
     openFirewall = false; # reach it over Tailscale instead
   };
+  systemd.services.calibre-server.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 }

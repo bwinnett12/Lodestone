@@ -8,7 +8,7 @@
     enable = lib.mkDefault false;
     user = "calibre";
     group = "calibre";
-    libraries = ["/storage/Lilac/Orchard/51_information-sources/51-B_ebooks"];
+    libraries = ["/storage/Lilac/Orchard/51_information-sources/51-B_books"];
     port = 2111;
     openFirewall = false; # reach it over Tailscale instead
   };

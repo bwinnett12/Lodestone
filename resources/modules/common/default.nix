@@ -73,5 +73,6 @@
 
     smartmontools
     psmisc
+    gh
   ];
 }

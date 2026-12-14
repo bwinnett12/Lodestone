@@ -68,6 +68,26 @@
         "type": "github"
       }
     },
+    "dodo-delivery-service": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797277297,
+        "narHash": "sha256-XwrXAX2qGGB+h3Q5nsq3hTGSaSu/M+khIsby4q/3714=",
+        "owner": "bwinnett12",
+        "repo": "DodoDeliveryService",
+        "rev": "91966591aca379f77c90e2a1b717c805b1d11c0a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bwinnett12",
+        "repo": "DodoDeliveryService",
+        "type": "github"
+      }
+    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -479,6 +499,7 @@
     },
     "root": {
       "inputs": {
+        "dodo-delivery-service": "dodo-delivery-service",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",

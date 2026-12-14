@@ -34,7 +34,7 @@
     };
 
     dodo-delivery-service = {
-      url = "github:bwinnett12/dododeliveryservice";
+      url = "github:bwinnett12/DodoDeliveryService";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

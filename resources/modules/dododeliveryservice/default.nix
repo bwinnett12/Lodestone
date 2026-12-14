@@ -1,11 +1,11 @@
-# resources/modules/mailroom/default.nix
+# resources/modules/dododeliveryservice/default.nix
 {
   inputs,
   pkgs,
   ...
 }: {
   imports = [
-    #inputs.dododeliveryservice.nixosModules.default
+    inputs.dododeliveryservice.nixosModules.default
   ];
 
   services.dododeliveryservice = {
@@ -13,5 +13,4 @@
     orchard = "/storage/Lilac/Orchard";
     device = "locomotive";
   };
-  users.users.mailroom.extraGroups = ["storage"];
 }

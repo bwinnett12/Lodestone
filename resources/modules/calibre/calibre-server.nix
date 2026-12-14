@@ -13,4 +13,6 @@
     openFirewall = false; # reach it over Tailscale instead
   };
   systemd.services.calibre-server.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
+
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [2111];
 }

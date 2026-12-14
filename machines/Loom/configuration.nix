@@ -102,6 +102,7 @@
     nvidia-container-toolkit
     surface-control
     anki # TODO - Remove this and create an anki module
+    calibre # TODO - Add this to calibre module
   ];
   system.stateVersion = "25.05"; # Did you read the comment?
 }

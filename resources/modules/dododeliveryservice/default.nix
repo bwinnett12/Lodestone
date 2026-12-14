@@ -5,7 +5,7 @@
   ...
 }: {
   imports = [
-    inputs.dododeliveryservice.nixosModules.default
+    #inputs.dododeliveryservice.nixosModules.default
   ];
 
   services.dododeliveryservice = {

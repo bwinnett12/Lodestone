@@ -8,7 +8,7 @@
     inputs.dodo-delivery-service.nixosModules.default
   ];
 
-  services.dododeliveryservice = {
+  services.dodo-delivery-service = {
     enable = true;
     orchard = "/storage/Lilac/Orchard";
     device = "locomotive";

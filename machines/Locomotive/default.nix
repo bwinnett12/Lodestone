@@ -13,7 +13,7 @@
     self.nixosModules.go2rtc
     self.nixosModules.anki
     # self.nixosModules.mailroom
-    # self.nixosModules.dododeliveryservice
+    self.nixosModules.dodo-delivery-service
     # self.nixosModules.homepage # <- #TODO Remove the module itself or repurpose into extending mailroom
     self.nixosModules.gitea
     self.nixosModules.pihole

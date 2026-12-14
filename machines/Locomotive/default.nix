@@ -13,7 +13,7 @@
     self.nixosModules.go2rtc
     self.nixosModules.anki
     # self.nixosModules.mailroom
-    self.nixosModules.dododeliveryservice
+    # self.nixosModules.dododeliveryservice
     # self.nixosModules.homepage # <- #TODO Remove the module itself or repurpose into extending mailroom
     self.nixosModules.gitea
     self.nixosModules.pihole
@@ -29,6 +29,12 @@
   };
   systemd.services.calibre-server.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
   systemd.services."u9fs@".unitConfig.RequiresMountsFor = ["/storage/Lilac"];
+
+  services.dododeliveryservice = {
+    enable = true;
+    orchard = "/storage/Lilac/Orchard";
+    device = "locomotive";
+  };
 
   ## Profiles:
   home-manager = {

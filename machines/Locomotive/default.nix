@@ -30,7 +30,7 @@
   systemd.services.calibre-server.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
   systemd.services."u9fs@".unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 
-  services.dododeliveryservice = {
+  services.dodo-delivery-service = {
     enable = true;
     orchard = "/storage/Lilac/Orchard";
     device = "locomotive";

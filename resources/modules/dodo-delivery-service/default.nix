@@ -1,4 +1,4 @@
-# resources/modules/dododeliveryservice/default.nix
+# resources/modules/dodo-delivery-service/default.nix
 {
   inputs,
   pkgs,

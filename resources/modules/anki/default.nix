@@ -25,7 +25,7 @@
       virtualHosts."anki.platatoo.com" = {
         listen = [
           {
-            addr = "100.106.125.87";
+            addr = "0.0.0.0";
             port = 80;
           }
         ];

@@ -1,4 +1,4 @@
-# resources/modules/homepage/default.nix
+# resources/modules/dodo-delivery-service/home.nix
 # nginx in front of dds. Listens on every interface; the firewall only lets
 # Tailscale in, so it doesn't depend on the Tailscale address existing at boot.
 {...}: {

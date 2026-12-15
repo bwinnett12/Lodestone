@@ -22,6 +22,11 @@
 
       # Optionally resolve local hosts (domain is optional)
       # dns.hosts = [ "pihole.platatoo.com" ];  ## TODO -- Is this updated for Locomotive if declared as
+      dns.hosts = [
+        "100.106.125.87 platatoo.com"
+        "100.106.125.87 git.platatoo.com"
+        "100.106.125.87 anki.platatoo.com"
+      ];
     };
 
     #lists = [    # Lists can be added via URL

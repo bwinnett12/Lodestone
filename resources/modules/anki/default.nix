@@ -1,65 +1,53 @@
-#### ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ ##
-#### Anki via Docker Compose
+# resources/modules/anki/default.nix
+#### Anki sync server, for Anki on Loom, AnkiDroid and AnkiMobile.
+#### Clients use: http://100.106.125.87:3111/   (later: http://anki.platatoo.com/)
 {
   config,
   pkgs,
   ...
 }: {
-  # nginx reverse proxy
-  services = {
-    anki-sync-server = {
-      enable = true;
-      address = "127.0.0.1";
-      # baseDirectory = "/storage/shortstack/anki";
-      port = 3111;
-      users = [
-        {
-          username = "anki";
-          password = "666";
-        }
-      ];
-    };
-
-    nginx = {
-      enable = true;
-      virtualHosts."anki.platatoo.com" = {
-        listen = [
-          {
-            addr = "0.0.0.0";
-            port = 80;
-          }
-        ];
-        locations."/" = {
-          proxyPass = "http://127.0.0.1:3111";
-          proxyWebsockets = true;
-          extraConfig = ''
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-          '';
-        };
-      };
-    };
-  };
-
-  fileSystems."/storage/shortstack/anki" = {
-    device = "/var/lib/anki-sync-server";
-    options = ["bind"];
-    fsType = "none";
+  services.anki-sync-server = {
+    enable = true;
+    address = "0.0.0.0"; # reachable on the tailnet; the firewall keeps it there
+    port = 3111;
+    users = [
+      {
+        username = "willow";
+        passwordFile = "/var/lib/secrets/anki-willow"; # root-only file, never in the Nix store
+      }
+    ];
   };
 
   networking.firewall.interfaces."tailscale0".allowedTCPPorts = [3111];
 
-  ## Setup Anki user
-  users = {
-    groups.anki = {};
+  # Later, once Pi-hole resolves anki.platatoo.com: address = "127.0.0.1" and this site.
+  services.nginx.virtualHosts."anki.platatoo.com" = {
+    listen = [
+      {
+        addr = "0.0.0.0";
+        port = 80;
+      }
+    ];
+    locations."/".proxyPass = "http://127.0.0.1:3111";
+  };
 
-    users.anki = {
-      isSystemUser = true;
-      group = "anki";
-      createHome = true;
-      home = "/var/lib/anki";
+  # Nightly copy of the collections to Lilac (the SD card is the only other copy).
+  systemd.services.anki-backup = {
+    description = "Copy Anki sync data to Lilac";
+    unitConfig.RequiresMountsFor = ["/storage/Lilac"];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      dest=/storage/Lilac/Backups/anki/$(date +%F)
+      mkdir -p "$dest"
+      ${pkgs.rsync}/bin/rsync -a /var/lib/private/anki-sync-server/ "$dest/"
+      ls -1d /storage/Lilac/Backups/anki/*/ | head -n -14 | xargs -r rm -rf   # keep two weeks
+    '';
+  };
+  systemd.timers.anki-backup = {
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnCalendar = "03:30";
+      Persistent = true;
     };
   };
 }

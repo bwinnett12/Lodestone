@@ -14,7 +14,7 @@
     self.nixosModules.anki
     # self.nixosModules.mailroom
     self.nixosModules.dodo-delivery-service
-    # self.nixosModules.homepage # <- #TODO Remove the module itself or repurpose into extending mailroom
+    self.nixosModules.homepage # <- #TODO Remove the module itself or repurpose into extending mailroom
     self.nixosModules.gitea
     self.nixosModules.pihole
 

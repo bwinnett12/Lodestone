@@ -13,4 +13,5 @@
     orchard = "/storage/Lilac/Orchard";
     device = "locomotive";
   };
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [80 2111];
 }

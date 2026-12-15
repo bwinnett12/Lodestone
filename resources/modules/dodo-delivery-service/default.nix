@@ -6,6 +6,7 @@
 }: {
   imports = [
     inputs.dodo-delivery-service.nixosModules.default
+    ./homepage.nix
   ];
 
   services.dodo-delivery-service = {

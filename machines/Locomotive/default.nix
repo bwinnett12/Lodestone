@@ -35,6 +35,7 @@
     orchard = "/storage/Lilac/Orchard";
     device = "locomotive";
     autoAdopt.enable = true;
+    calibreIntake = true;
   };
 
   users.users.syncthing.extraGroups = ["storage"];

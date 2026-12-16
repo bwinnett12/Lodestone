@@ -11,6 +11,7 @@
     libraries = ["/storage/Lilac/Orchard/51_information-sources/51-B_books"];
     port = 2111;
     openFirewall = false; # reach it over Tailscale instead
+    extraFlags = ["--enable-local-write"]; # dds on this machine may add books, no login
   };
   systemd.services.calibre-server.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 

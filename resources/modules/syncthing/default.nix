@@ -8,8 +8,8 @@
   host = lib.toLower config.networking.hostName;
   # Fill in after the first start (journalctl -u syncthing | grep "My ID").
   ids = {
-    loom = "";
-    locomotive = "";
+    loom = "AM5A2IN-X3Y2BLS-DWADR3B-US7MKN2-BNFFUL6-Z4HWPD2-7SHVLKT-CMF6AAA";
+    locomotive = "UV5YDJK-QCPVXXY-3H5DGIE-D7T3MDY-LTIR5S3-MV7UK4W-PM2FLYL-PFPFLQC";
   };
   addresses = {
     loom = "tcp://100.83.209.81:22000";
@@ -35,10 +35,7 @@ in {
         urAccepted = -1;
       };
       devices = lib.genAttrs others (d: {
-        ids = {
-          loom = "AM5A2IN-X3Y2BLS-DWADR3B-US7MKN2-BNFFUL6-Z4HWPD2-7SHVLKT-CMF6AAA";
-          locomotive = "UV5YDJK-QCPVXXY-3H5DGIE-D7T3MDY-LTIR5S3-MV7UK4W-PM2FLYL-PFPFLQC";
-        };
+        id = ids.${d};
         addresses = [addresses.${d}];
       });
       folders = lib.mkIf (others != []) {

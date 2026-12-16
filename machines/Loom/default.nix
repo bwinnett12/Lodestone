@@ -36,6 +36,13 @@
     users.tarobutter.enable = true;
   };
 
+  services.syncthing = {
+    user = "tarobutter";
+    group = "users";
+    dataDir = "/home/tarobutter";
+    configDir = "/home/tarobutter/.config/syncthing";
+  };
+
   ## Profiles:
   home-manager = {
     useGlobalPkgs = true;

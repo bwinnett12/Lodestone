@@ -22,6 +22,7 @@
     self.ecosystem.environments.japanese
 
     self.nixosModules.display
+    self.nixosModules.syncthing
 
     self.inputs.home-manager.nixosModules.home-manager
     self.inputs.sops-nix.nixosModules.sops

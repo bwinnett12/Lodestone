@@ -36,6 +36,9 @@
     device = "locomotive";
   };
 
+  users.users.syncthing.extraGroups = ["storage"];
+  systemd.services.syncthing.serviceConfig.UMask = "0002";
+
   ## Profiles:
   home-manager = {
     useGlobalPkgs = true;

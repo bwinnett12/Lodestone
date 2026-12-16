@@ -36,8 +36,8 @@ in {
       };
       devices = lib.genAttrs others (d: {
         ids = {
-          # loom = "XXXXXXX-…";
-          locomotive = "UV5YDJK-QCPVXXY-3H5DGIE-D7T3MDY-LTIR5S3-MV7UK4W-PM2FLYL-PFPFLQC"; # the full one from the command above
+          loom = "AM5A2IN-X3Y2BLS-DWADR3B-US7MKN2-BNFFUL6-Z4HWPD2-7SHVLKT-CMF6AAA";
+          locomotive = "UV5YDJK-QCPVXXY-3H5DGIE-D7T3MDY-LTIR5S3-MV7UK4W-PM2FLYL-PFPFLQC";
         };
         addresses = [addresses.${d}];
       });

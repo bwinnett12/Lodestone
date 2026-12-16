@@ -31,10 +31,14 @@ in {
         globalAnnounceEnabled = false;
         localAnnounceEnabled = false;
         relaysEnabled = false;
+        natEnabled = false;
         urAccepted = -1;
       };
       devices = lib.genAttrs others (d: {
-        id = ids.${d};
+        ids = {
+          # loom = "XXXXXXX-…";
+          locomotive = "UV5YDJK-QCPVXXY-3H5DGIE-D7T3MDY-LTIR5S3-MV7UK4W-PM2FLYL-PFPFLQC"; # the full one from the command above
+        };
         addresses = [addresses.${d}];
       });
       folders = lib.mkIf (others != []) {

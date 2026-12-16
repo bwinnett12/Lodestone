@@ -42,7 +42,7 @@ in {
         "orchard-inbox" = {
           path = inbox.${host};
           devices = others;
-          # Keep files removed by the other side (e.g. adopted on Locomotive) for 14 days.
+          ignorePerms = true;
           versioning = {
             type = "trashcan";
             params.cleanoutDays = "14";

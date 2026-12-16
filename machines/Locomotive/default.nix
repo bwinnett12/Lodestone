@@ -36,6 +36,7 @@
     device = "locomotive";
     autoAdopt.enable = true;
     calibreIntake = true;
+    autoAdopt.types = ["paper" "book"];
   };
 
   users.users.syncthing.extraGroups = ["storage"];

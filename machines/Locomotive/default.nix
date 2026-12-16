@@ -34,6 +34,7 @@
     enable = true;
     orchard = "/storage/Lilac/Orchard";
     device = "locomotive";
+    autoAdopt.enable = true;
   };
 
   users.users.syncthing.extraGroups = ["storage"];

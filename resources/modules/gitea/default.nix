@@ -7,6 +7,8 @@
   lib,
   ...
 }: {
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [2222];
+
   services = {
     # Postgres for tracking
     postgresql = {
@@ -20,7 +22,6 @@
         {name = "tarobutter";}
       ];
     };
-    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [2222];
 
     # Gitea configuration
     gitea = {

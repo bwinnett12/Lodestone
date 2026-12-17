@@ -1,10 +1,14 @@
 ## machines/Locomotive/configuration.nix
-{ config, pkgs, lib, inputs, ... }:
 {
-  imports =
-    [
-      # <nixos-hardware/raspberry-pi/4>
-    ];
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
+}: {
+  imports = [
+    # <nixos-hardware/raspberry-pi/4>
+  ];
 
   boot = {
     kernel.sysctl."net.ipv4.ip_forward" = 1;
@@ -16,51 +20,59 @@
   };
 
   ## Stop writing logs and metadata on read
-  fileSystems = { 
-    "/".options = [ "noatime" ];  # stop writing access-time metadata on every read
+  fileSystems = {
+    "/".options = ["noatime"]; # stop writing access-time metadata on every read
     "/var/log" = {
       device = "tmpfs";
       fsType = "tmpfs";
-      options = [ "size=100M" "mode=0755" ];
+      options = ["size=100M" "mode=0755"];
+    };
+    "/var/log/journal" = {
+      device = "/var/lib/journal";
+      options = ["bind"];
+      depends = ["/var/log"];
     };
   };
 
-  services.journald.storage = "volatile";   # systemd journal lives in RAM, never touches disk
-  zramSwap.enable = true;                   # swap in compressed RAM instead of a disk-backed swapfile
-  
+  services.journald.storage = "volatile"; # systemd journal lives in RAM, never touches disk
+  zramSwap.enable = true; # swap in compressed RAM instead of a disk-backed swapfile
+
   ## ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ -!!- ~~~~~ ##
   ######## Network settings
   networking = {
     firewall = {
-      allowedTCPPorts = [ 
-        80 
-        53 
-        5900  # 5900 -x11vnc
-        1984  # 1984 - go2rtc
-        8555  # 8555 - go2rtc
-        8554  # 8554 - go2rtc
+      allowedTCPPorts = [
+        80
+        53
+        5900 # 5900 -x11vnc
+        1984 # 1984 - go2rtc
+        8555 # 8555 - go2rtc
+        8554 # 8554 - go2rtc
       ];
-      allowedUDPPorts = [ 
-        53 41641 
-        5900  # 5900 -x11vnc
-        1984  # 1984 - go2rtc
+      allowedUDPPorts = [
+        53
+        41641
+        5900 # 5900 -x11vnc
+        1984 # 1984 - go2rtc
       ];
-      trustedInterfaces = [ "tailscale0" "eth0" ];
+      trustedInterfaces = ["tailscale0" "eth0"];
     };
 
     hostName = "Locomotive";
 
     interfaces.eth0 = {
       useDHCP = false;
-      ipv4.addresses = [{
-        address = "192.168.99.1";
-        prefixLength = 24;
-      }];
+      ipv4.addresses = [
+        {
+          address = "192.168.99.1";
+          prefixLength = 24;
+        }
+      ];
     };
 
     nat = {
       enable = true;
-      internalInterfaces = [ "eth0" ];
+      internalInterfaces = ["eth0"];
       externalInterface = "wlan0";
     };
   };
@@ -70,7 +82,7 @@
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users = { 
+  users = {
     groups.media = {
       gid = 995; # Pick a unique ID or let NixOS auto-assign
     };
@@ -85,7 +97,7 @@
   environment.systemPackages = with pkgs; [
     libraspberrypi
     raspberrypi-eeprom
-	  podman
+    podman
   ];
 
   # add pomona, mailroom, calibre, etc. here too as they need Tulip access

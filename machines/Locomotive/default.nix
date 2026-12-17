@@ -69,9 +69,13 @@
     port = 4500;
   };
 
-  services.journald.extraConfig = ''
-    Storage=persistent
-  '';
+  services.journald = {
+    storage = lib.mkForce "persistent";
+    extraConfig = ''
+      SystemMaxUse=64M
+      SyncIntervalSec=30s
+    '';
+  };
 
   hardware.enableRedistributableFirmware = true;
   nixpkgs.config.permittedInsecurePackages = [

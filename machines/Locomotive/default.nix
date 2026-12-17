@@ -34,9 +34,12 @@
     enable = true;
     orchard = "/storage/Lilac/Orchard";
     device = "locomotive";
-    autoAdopt.enable = true;
     calibreIntake = true;
-    autoAdopt.types = ["paper" "book"];
+    autoAdopt = {
+      enable = true;
+      types = ["paper"]; # immediate, 10 at a time
+      night.types = ["book"]; # 20 an hour, 01:00–04:00: about 80 a night
+    };
   };
 
   users.users.syncthing.extraGroups = ["storage"];

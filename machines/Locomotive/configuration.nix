@@ -29,6 +29,7 @@
     };
     "/var/log/journal" = {
       device = "/var/lib/journal";
+      fsType = "none";
       options = ["bind"];
       depends = ["/var/log"];
     };

@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797482319,
-        "narHash": "sha256-xYEFjo5isaODpNBEGmTcztuzlof0/A9WWgXQn+UXvzk=",
+        "lastModified": 1797492042,
+        "narHash": "sha256-dxfuW7QqAh+SLwAc3EICq89ZG50MDKEN253BHNhCAkA=",
         "owner": "bwinnett12",
         "repo": "DodoDeliveryService",
-        "rev": "8d46cc5170b10e07a2787f3b2503996da5ffaefc",
+        "rev": "d81c82ae2bebbfecc475e2349a1f70815f134f46",
         "type": "github"
       },
       "original": {

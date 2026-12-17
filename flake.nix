@@ -34,7 +34,7 @@
     };
 
     dodo-delivery-service = {
-      url = "github:bwinnett12/DodoDeliveryService";
+      url = "git+ssh://gitea@git.platatoo.com:2222/wwinnett/DodoDeliveryService.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

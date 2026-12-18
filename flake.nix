@@ -24,14 +24,14 @@
       url = "github:justinrubek/u9fs";
     };
 
-    ### Mailroom
-    mailroom = {
-      url = "git+ssh://git@github.com/bwinnett12/Mailroom.git?ref=rust";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.rust-overlay.follows = "rust-overlay";
-      flake = true;
-    };
+    # ### Mailroom
+    # mailroom = {
+    #   url = "git+ssh://git@github.com/bwinnett12/Mailroom.git?ref=rust";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    #   inputs.flake-utils.follows = "flake-utils";
+    #   inputs.rust-overlay.follows = "rust-overlay";
+    #   flake = true;
+    # };
 
     dodo-delivery-service = {
       url = "git+ssh://gitea@git.platatoo.com:2222/wwinnett/DodoDeliveryService.git?ref=main";

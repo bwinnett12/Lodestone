@@ -1,5 +1,10 @@
 # configurations/citizens/users/tarobutter/home.nix
-{ config, pkgs, lib, ... }: {
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}: {
   imports = [
     ../../../general
   ];
@@ -31,7 +36,7 @@
       enable = true;
       settings.user = {
         name = "W. Winnett";
-        email = "bwinnett12@gmail.com";
+        email = "60406893+wwinnett@users.noreply.github.com";
       };
     };
 
